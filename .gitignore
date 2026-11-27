@@ -1,0 +1,47 @@
+# Secrets
+.env
+*.key
+*.pem
+secrets/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.uv/
+*.egg-info/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# dbt
+dbt/target/*
+# catalog.json IS committed as a pinned schema snapshot so the semantic-layer drift gate
+# (generate_semantic_layer.py --check) can run offline in CI. Regenerate with
+# `dbt compile --write-catalog` when the warehouse schema changes.
+!dbt/target/catalog.json
+dbt/dbt_packages/
+dbt/logs/
+dbt/.user.yml
+# dbt/profiles.yml IS committed — it reads only env vars (no secrets).
+
+# Generated artifacts
+data/semantic/raw_schema.json
+data/eval/results/
+*.log
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Claude Code dev config (subagents, permissions, project memory): kept local, not in the product repo
+.claude/
+CLAUDE.md
+
+# dbt Fusion run logs
+logs/
